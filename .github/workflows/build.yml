@@ -1,0 +1,30 @@
+name: build-exe
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write   # potrzebne, żeby dołączyć .exe do Release
+jobs:
+  windows:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        arch: [x86, x64]   # x86 = dla 32-bitowych sterowników J2534 (Tactrix OpenPort)
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          architecture: ${{ matrix.arch }}
+      - run: python -m pip install -r requirements.txt pyinstaller
+      - run: python -m PyInstaller --noconfirm ECU_Logger.spec
+      - run: Rename-Item dist/ECU_Logger.exe ECU_Logger_${{ matrix.arch }}.exe
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ECU_Logger_${{ matrix.arch }}
+          path: dist/ECU_Logger_${{ matrix.arch }}.exe
+      - if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/ECU_Logger_${{ matrix.arch }}.exe

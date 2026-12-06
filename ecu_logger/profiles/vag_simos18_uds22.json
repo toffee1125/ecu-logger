@@ -1,0 +1,513 @@
+{
+ "name": "VAG Simos18.1 / 18.10 (EA888 Gen3) - UDS 0x22",
+ "description": "Fabryczny ECU, bez modyfikacji softu. Parametry odczytywane przez diagnostykę (UDS ReadDataByIdentifier 0x22), ok. 5-15 odczytów/s zależnie od liczby parametrów.",
+ "source": "Lista DID i wzory: VW_Flash logs/csv/parameters_22.csv (bri3d, licencja BSD-2, commit 293f46d). Zmiany: Boost w bar, moc z momentu ECU zamiast Calc HP/TQ, grupy.",
+ "protocol": "uds22",
+ "txid": "0x7E0",
+ "rxid": "0x7E8",
+ "max_per_request": 8,
+ "channels": [
+  {
+   "name": "Airflow",
+   "unit": "kg/hr",
+   "group": "Powietrze",
+   "id": "2032",
+   "length": 2,
+   "signed": false,
+   "formula": "x",
+   "var": "air",
+   "default": true
+  },
+  {
+   "name": "Airmass",
+   "unit": "mg/stk",
+   "group": "Powietrze",
+   "formula": "air / rpm * 8333.33333333",
+   "default": true
+  },
+  {
+   "name": "Ambient Press",
+   "unit": "kpa",
+   "group": "Powietrze",
+   "id": "13CA",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 120.60176665439",
+   "var": "amb_press"
+  },
+  {
+   "name": "Ambient Temp",
+   "unit": "°C",
+   "group": "Temperatury",
+   "id": "1004",
+   "length": 2,
+   "signed": true,
+   "formula": "x / 128"
+  },
+  {
+   "name": "Battery Voltage",
+   "unit": "V",
+   "group": "Inne",
+   "id": "14A6",
+   "length": 1,
+   "signed": false,
+   "formula": "x * 0.1015625"
+  },
+  {
+   "name": "Boost",
+   "unit": "bar",
+   "group": "Doładowanie",
+   "formula": "(map - amb_press) / 100",
+   "default": true
+  },
+  {
+   "name": "Cooling Fan",
+   "unit": "%",
+   "group": "Temperatury",
+   "id": "101E",
+   "length": 1,
+   "signed": false,
+   "formula": "x * 0.390625"
+  },
+  {
+   "name": "Coolant Temp",
+   "unit": "°C",
+   "group": "Temperatury",
+   "id": "11CD",
+   "length": 1,
+   "signed": false,
+   "formula": "x - 40",
+   "default": true
+  },
+  {
+   "name": "CPU Load",
+   "unit": "%",
+   "group": "Inne",
+   "id": "14EC",
+   "length": 2,
+   "signed": false,
+   "formula": "x * 0.09765625"
+  },
+  {
+   "name": "Cruise",
+   "unit": "",
+   "group": "Inne",
+   "id": "203C",
+   "length": 2,
+   "signed": false,
+   "formula": "x",
+   "var": "cruise"
+  },
+  {
+   "name": "Engine Speed",
+   "unit": "rpm",
+   "group": "Silnik",
+   "id": "F40C",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 4",
+   "var": "rpm",
+   "default": true
+  },
+  {
+   "name": "Eth Content",
+   "unit": "%",
+   "group": "Paliwo",
+   "id": "F452",
+   "length": 1,
+   "signed": false,
+   "formula": "x / 2.55"
+  },
+  {
+   "name": "Exhaust Cam Pos",
+   "unit": "°",
+   "group": "Rozrząd",
+   "id": "201A",
+   "length": 2,
+   "signed": true,
+   "formula": "(x / 10) - 24"
+  },
+  {
+   "name": "FP DI",
+   "unit": "bar",
+   "group": "Paliwo",
+   "id": "2027",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 10",
+   "default": true
+  },
+  {
+   "name": "FP DI SP",
+   "unit": "bar",
+   "group": "Paliwo",
+   "id": "293B",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 10",
+   "default": true
+  },
+  {
+   "name": "FP MPI",
+   "unit": "bar",
+   "group": "Paliwo",
+   "id": "2025",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 1000"
+  },
+  {
+   "name": "FP MPI SP",
+   "unit": "bar",
+   "group": "Paliwo",
+   "id": "2932",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 1000"
+  },
+  {
+   "name": "HPFP Eff Vol",
+   "unit": "%",
+   "group": "Paliwo",
+   "id": "209A",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 100"
+  },
+  {
+   "name": "Fuel Trim",
+   "unit": "%",
+   "group": "Paliwo",
+   "formula": "stft + ltft"
+  },
+  {
+   "name": "Gear",
+   "unit": "",
+   "group": "Silnik",
+   "id": "210F",
+   "length": 2,
+   "signed": false,
+   "formula": "x",
+   "default": true
+  },
+  {
+   "name": "IAT",
+   "unit": "°C",
+   "group": "Temperatury",
+   "id": "1001",
+   "length": 1,
+   "signed": false,
+   "formula": "x * 0.75 - 48",
+   "default": true
+  },
+  {
+   "name": "Ign Avg",
+   "unit": "°",
+   "group": "Zapłon",
+   "id": "2004",
+   "length": 2,
+   "signed": true,
+   "formula": "x / 100",
+   "default": true
+  },
+  {
+   "name": "Inj PW DI",
+   "unit": "ms",
+   "group": "Paliwo",
+   "id": "13A0",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 250"
+  },
+  {
+   "name": "Inj PW MPI",
+   "unit": "ms",
+   "group": "Paliwo",
+   "id": "13AC",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 250"
+  },
+  {
+   "name": "Int Cam Pos",
+   "unit": "°",
+   "group": "Rozrząd",
+   "id": "201E",
+   "length": 2,
+   "signed": true,
+   "formula": "30 - (x / 10)"
+  },
+  {
+   "name": "Knock Cyl 1",
+   "unit": "°",
+   "group": "Zapłon",
+   "id": "200A",
+   "length": 2,
+   "signed": true,
+   "formula": "x / 100",
+   "var": "knock_a",
+   "default": true
+  },
+  {
+   "name": "Knock Cyl 2",
+   "unit": "°",
+   "group": "Zapłon",
+   "id": "200B",
+   "length": 2,
+   "signed": true,
+   "formula": "x / 100",
+   "var": "knock_b",
+   "default": true
+  },
+  {
+   "name": "Knock Cyl 3",
+   "unit": "°",
+   "group": "Zapłon",
+   "id": "200C",
+   "length": 2,
+   "signed": true,
+   "formula": "x / 100",
+   "var": "knock_c",
+   "default": true
+  },
+  {
+   "name": "Knock Cyl 4",
+   "unit": "°",
+   "group": "Zapłon",
+   "id": "200D",
+   "length": 2,
+   "signed": true,
+   "formula": "x / 100",
+   "var": "knock_d",
+   "default": true
+  },
+  {
+   "name": "Lambda",
+   "unit": "l",
+   "group": "Paliwo",
+   "id": "10C0",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 1024",
+   "default": true
+  },
+  {
+   "name": "Lambda SP",
+   "unit": "l",
+   "group": "Paliwo",
+   "id": "F444",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 32768",
+   "default": true
+  },
+  {
+   "name": "LPFP Duty",
+   "unit": "%",
+   "group": "Paliwo",
+   "id": "2028",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 100"
+  },
+  {
+   "name": "LTFT",
+   "unit": "%",
+   "group": "Paliwo",
+   "id": "F407",
+   "length": 1,
+   "signed": false,
+   "formula": "x / 1.28 - 100",
+   "var": "ltft",
+   "default": true
+  },
+  {
+   "name": "MAP",
+   "unit": "kpa",
+   "group": "Doładowanie",
+   "id": "39C0",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 10",
+   "var": "map",
+   "default": true
+  },
+  {
+   "name": "MAP SP",
+   "unit": "kpa",
+   "group": "Doładowanie",
+   "id": "39C1",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 10",
+   "default": true
+  },
+  {
+   "name": "Misfires",
+   "unit": "",
+   "group": "Silnik",
+   "id": "2904",
+   "length": 2,
+   "signed": false,
+   "formula": "x"
+  },
+  {
+   "name": "Oil Temp",
+   "unit": "°C",
+   "group": "Temperatury",
+   "id": "202F",
+   "length": 2,
+   "signed": false,
+   "formula": "(x - 2731.4) / 10",
+   "default": true
+  },
+  {
+   "name": "Pedal Pos",
+   "unit": "%",
+   "group": "Silnik",
+   "id": "1070",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 10.24",
+   "var": "pedal",
+   "default": true
+  },
+  {
+   "name": "Port Flap Pos",
+   "unit": "",
+   "group": "Rozrząd",
+   "id": "295C",
+   "length": 1,
+   "signed": false,
+   "formula": "x"
+  },
+  {
+   "name": "PUT",
+   "unit": "kpa",
+   "group": "Doładowanie",
+   "id": "202A",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 10",
+   "var": "put",
+   "default": true
+  },
+  {
+   "name": "PUT SP",
+   "unit": "kpa",
+   "group": "Doładowanie",
+   "id": "2029",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 10",
+   "default": true
+  },
+  {
+   "name": "STFT",
+   "unit": "%",
+   "group": "Paliwo",
+   "id": "F406",
+   "length": 1,
+   "signed": false,
+   "formula": "x / 1.28 - 100",
+   "var": "stft",
+   "default": true
+  },
+  {
+   "name": "Torque",
+   "unit": "Nm",
+   "group": "Moment",
+   "id": "437C",
+   "length": 2,
+   "signed": true,
+   "formula": "x / 10",
+   "var": "tq",
+   "default": true
+  },
+  {
+   "name": "Torque Req",
+   "unit": "Nm",
+   "group": "Moment",
+   "id": "4380",
+   "length": 2,
+   "signed": true,
+   "formula": "x / 10",
+   "default": true
+  },
+  {
+   "name": "TPS",
+   "unit": "%",
+   "group": "Silnik",
+   "id": "20BA",
+   "length": 2,
+   "signed": true,
+   "formula": "x / 10",
+   "default": true
+  },
+  {
+   "name": "Turbo Speed",
+   "unit": "rpm",
+   "group": "Doładowanie",
+   "id": "1040",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 163.84"
+  },
+  {
+   "name": "Turbo Air Temp",
+   "unit": "°C",
+   "group": "Temperatury",
+   "id": "1041",
+   "length": 2,
+   "signed": true,
+   "formula": "x * 0.005859375 + 144"
+  },
+  {
+   "name": "Valve Lift Pos",
+   "unit": "",
+   "group": "Rozrząd",
+   "id": "167C",
+   "length": 1,
+   "signed": false,
+   "formula": "x"
+  },
+  {
+   "name": "Vehicle Speed",
+   "unit": "km/hr",
+   "group": "Silnik",
+   "id": "2033",
+   "length": 2,
+   "signed": false,
+   "formula": "x / 100",
+   "var": "speed",
+   "default": true
+  },
+  {
+   "name": "Wastegate",
+   "unit": "%",
+   "group": "Doładowanie",
+   "id": "39A2",
+   "length": 2,
+   "signed": false,
+   "formula": "100 - x / 100",
+   "default": true
+  },
+  {
+   "name": "Wastegate SP",
+   "unit": "%",
+   "group": "Doładowanie",
+   "id": "39A3",
+   "length": 2,
+   "signed": false,
+   "formula": "100 - x / 100",
+   "default": true
+  },
+  {
+   "name": "Power (from ECU torque)",
+   "unit": "PS",
+   "formula": "tq * rpm / 7023",
+   "group": "Moment",
+   "default": true
+  }
+ ]
+}

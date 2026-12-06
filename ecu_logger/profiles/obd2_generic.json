@@ -1,0 +1,202 @@
+{
+ "name": "OBD-II uniwersalny (każde auto benzynowe od 2001 / diesel od 2004)",
+ "description": "Standardowe parametry SAE J1979 (usługa 01). Działa na większości aut, ale ECU odpowiada wolniej i podaje mniej danych niż profil producenta.",
+ "source": "Wzory wg normy SAE J1979 / ISO 15031-5.",
+ "protocol": "obd01",
+ "txid": "0x7E0",
+ "rxid": "0x7E8",
+ "max_per_request": 6,
+ "channels": [
+  {
+   "name": "Engine Speed",
+   "unit": "rpm",
+   "formula": "x / 4",
+   "group": "Silnik",
+   "default": true,
+   "id": "0C",
+   "length": 2,
+   "var": "rpm"
+  },
+  {
+   "name": "Vehicle Speed",
+   "unit": "km/h",
+   "formula": "x",
+   "group": "Silnik",
+   "default": true,
+   "id": "0D",
+   "length": 1,
+   "var": "speed"
+  },
+  {
+   "name": "Engine Load",
+   "unit": "%",
+   "formula": "x * 100 / 255",
+   "group": "Silnik",
+   "default": true,
+   "id": "04",
+   "length": 1
+  },
+  {
+   "name": "Absolute Load",
+   "unit": "%",
+   "formula": "x * 100 / 255",
+   "group": "Silnik",
+   "default": false,
+   "id": "43",
+   "length": 2
+  },
+  {
+   "name": "Throttle",
+   "unit": "%",
+   "formula": "x * 100 / 255",
+   "group": "Silnik",
+   "default": true,
+   "id": "11",
+   "length": 1
+  },
+  {
+   "name": "Pedal D",
+   "unit": "%",
+   "formula": "x * 100 / 255",
+   "group": "Silnik",
+   "default": true,
+   "id": "49",
+   "length": 1
+  },
+  {
+   "name": "Coolant Temp",
+   "unit": "°C",
+   "formula": "x - 40",
+   "group": "Temperatury",
+   "default": true,
+   "id": "05",
+   "length": 1
+  },
+  {
+   "name": "IAT",
+   "unit": "°C",
+   "formula": "x - 40",
+   "group": "Temperatury",
+   "default": true,
+   "id": "0F",
+   "length": 1
+  },
+  {
+   "name": "Ambient Temp",
+   "unit": "°C",
+   "formula": "x - 40",
+   "group": "Temperatury",
+   "default": false,
+   "id": "46",
+   "length": 1
+  },
+  {
+   "name": "Oil Temp",
+   "unit": "°C",
+   "formula": "x - 40",
+   "group": "Temperatury",
+   "default": false,
+   "id": "5C",
+   "length": 1
+  },
+  {
+   "name": "MAP",
+   "unit": "kPa",
+   "formula": "x",
+   "group": "Doładowanie",
+   "default": true,
+   "id": "0B",
+   "length": 1,
+   "var": "map"
+  },
+  {
+   "name": "Baro",
+   "unit": "kPa",
+   "formula": "x",
+   "group": "Doładowanie",
+   "default": true,
+   "id": "33",
+   "length": 1,
+   "var": "baro"
+  },
+  {
+   "name": "Boost",
+   "unit": "bar",
+   "formula": "(map - baro) / 100",
+   "group": "Doładowanie",
+   "default": true
+  },
+  {
+   "name": "MAF",
+   "unit": "g/s",
+   "formula": "x / 100",
+   "group": "Powietrze",
+   "default": true,
+   "id": "10",
+   "length": 2
+  },
+  {
+   "name": "Timing Advance",
+   "unit": "°",
+   "formula": "x / 2 - 64",
+   "group": "Zapłon",
+   "default": true,
+   "id": "0E",
+   "length": 1
+  },
+  {
+   "name": "STFT B1",
+   "unit": "%",
+   "formula": "(x - 128) * 100 / 128",
+   "group": "Paliwo",
+   "default": true,
+   "id": "06",
+   "length": 1
+  },
+  {
+   "name": "LTFT B1",
+   "unit": "%",
+   "formula": "(x - 128) * 100 / 128",
+   "group": "Paliwo",
+   "default": true,
+   "id": "07",
+   "length": 1
+  },
+  {
+   "name": "Lambda Cmd",
+   "unit": "l",
+   "formula": "x * 2 / 65536",
+   "group": "Paliwo",
+   "default": false,
+   "id": "44",
+   "length": 2
+  },
+  {
+   "name": "Fuel Rail Pressure",
+   "unit": "kPa",
+   "formula": "x * 10",
+   "group": "Paliwo",
+   "default": false,
+   "id": "23",
+   "length": 2
+  },
+  {
+   "name": "Module Voltage",
+   "unit": "V",
+   "formula": "x / 1000",
+   "group": "Inne",
+   "default": false,
+   "id": "42",
+   "length": 2
+  },
+  {
+   "name": "Run Time",
+   "unit": "s",
+   "formula": "x",
+   "group": "Inne",
+   "default": false,
+   "id": "1F",
+   "length": 2
+  }
+ ]
+}

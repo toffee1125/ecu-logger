@@ -8,7 +8,7 @@ import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog, ttk
 
-from . import APP_NAME, __version__, config
+from . import APP_NAME, AUTHOR, __version__, config
 from .engine import LoggerEngine
 from .profiles import import_vwflash_csv, list_profiles, user_dir
 from .transport import interfaces, j2534_devices
@@ -53,7 +53,7 @@ class App(tk.Tk):
         super().__init__()
         self.cfg = config.load()
         self.T = TEXT.get(self.cfg.get("lang", "pl"), TEXT["pl"])
-        self.title(f"{APP_NAME} {__version__}")
+        self.title(f"{APP_NAME} {__version__}  |  {AUTHOR}")
         self.geometry("1100x700")
         self.minsize(900, 550)
         self.engine: LoggerEngine | None = None
@@ -165,6 +165,8 @@ class App(tk.Tk):
         ttk.Button(bottom, text=T["import"], command=self._import).pack(side="left", padx=6)
         self.v_status = tk.StringVar(value=T["ready"])
         ttk.Label(bottom, textvariable=self.v_status, foreground="#333").pack(side="left", padx=10)
+        ttk.Label(bottom, text=f"Pomysł: {AUTHOR}" if self.cfg.get("lang", "pl") == "pl" else f"Idea: {AUTHOR}",
+                  foreground="#888").pack(side="right", padx=8)
         self.v_rate = tk.StringVar()
         ttk.Label(bottom, textvariable=self.v_rate, foreground="#666").pack(side="right")
         self._iface_changed()

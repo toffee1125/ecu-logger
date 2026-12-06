@@ -1,5 +1,7 @@
 # ECU Logger
 
+**Pomysł i projekt: Car Calibration**
+
 Darmowy logger danych z ECU przez złącze OBD. Wybierasz sterownik, zaznaczasz parametry, klikasz START,
 a program pokazuje wartości na żywo i zapisuje je do pliku CSV (otworzysz go w Excelu, Datazap, MegaLogViewer).
 
@@ -76,6 +78,6 @@ po wypchnięciu tagu `v*` i dołącza je do Release.
 
 ## Licencja
 
-MIT (patrz `LICENSE`). Program korzysta z kodu i danych projektu VW_Flash (bri3d, BSD-2) – szczegóły w `THIRD_PARTY_NOTICES.md`.
+MIT (patrz `LICENSE`), © Car Calibration. Program korzysta z kodu i danych projektu VW_Flash (bri3d, BSD-2) – szczegóły w `THIRD_PARTY_NOTICES.md`.
 Nie jest powiązany z Volkswagen AG ani z producentami ECU. Używasz na własną odpowiedzialność. Nie loguj w trakcie jazdy po drogach publicznych,
 jeśli nie jest to bezpieczne – najlepiej, gdy log obsługuje pasażer.

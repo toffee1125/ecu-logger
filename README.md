@@ -59,6 +59,8 @@ Profil to jeden plik `.json` w folderze profili (przycisk **Folder profili**, cz
 * `var` nadaje wartości nazwę, której mogą używać inne wzory. Kanał bez `id` jest wyliczany z innych.
 * Wzory obsługują `+ - * / ** % ( )`, `min`, `max`, `abs`, `round`. Nie wykonują żadnego kodu, więc profil od obcej osoby jest bezpieczny.
 * **Importuj listę VW_Flash…** zamienia plik parametrów z VW_Flash (`parameters_22*.csv`) na profil.
+* **Importuj PDX…** robi profil z pliku PDX (ODX) do Twojego sterownika – dla Simos18 to ok. 800 parametrów zamiast 52.
+  Taki profil zostaje tylko na Twoim komputerze. Nie publikuj go, bo zawiera dane producenta.
 
 Profile wbudowane leżą w `ecu_logger/profiles/`. Nowy profil możesz dodać przez pull request.
 
@@ -67,6 +69,7 @@ Profile wbudowane leżą w `ecu_logger/profiles/`. Nowy profil możesz dodać pr
 ```
 python -m ecu_logger profiles
 python -m ecu_logger channels vag_simos18_uds22
+python -m ecu_logger import-pdx MOJ_PLIK.pdx "Mój Simos"
 python -m ecu_logger log vag_simos18_uds22 --interface J2534 --seconds 60
 python -m ecu_logger log obd2_generic --interface SYMULATOR      (test bez auta)
 ```

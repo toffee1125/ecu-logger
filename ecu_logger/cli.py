@@ -30,6 +30,7 @@ def main(argv=None):
     s.add_argument("--seconds", type=float, default=0, help="czas logowania (0 = do Ctrl+C)")
     s.add_argument("--csv-style", choices=["pl", "std"], default=None)
     s = sp.add_parser("import-vwflash", help="zrób profil z pliku parametrów VW_Flash (.csv)"); s.add_argument("csv"); s.add_argument("name")
+    s = sp.add_parser("import-pdx", help="zrób prywatny profil z własnego pliku PDX (ODX)"); s.add_argument("pdx"); s.add_argument("name")
     a = ap.parse_args(argv)
     cfg = config.load()
 
@@ -47,6 +48,11 @@ def main(argv=None):
             print(n, d)
     elif a.cmd == "import-vwflash":
         print("Zapisano", import_vwflash_csv(a.csv, a.name))
+    elif a.cmd == "import-pdx":
+        from .pdx_import import import_pdx
+
+        fn, n = import_pdx(a.pdx, a.name)
+        print(f"Zapisano {fn} ({n} parametrów)")
     elif a.cmd == "log":
         p = _profile(a.profile)
         sel = [x.strip() for x in a.channels.split(",")] if a.channels else [c.name for c in p.channels if c.default]

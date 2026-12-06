@@ -21,7 +21,7 @@ TEXT = {
         "stop": "■  STOP", "live": "Wartości na żywo", "name": "Parametr", "value": "Wartość", "unit": "Jedn.",
         "ready": "Gotowy. Zapłon ON, wybierz parametry i naciśnij START.", "no_sel": "Zaznacz przynajmniej jeden parametr.",
         "saved": "Zapisano log: ", "open_folder": "Otwórz folder logów", "profiles_dir": "Folder profili",
-        "import": "Importuj listę VW_Flash…", "import_name": "Nazwa nowego profilu:", "rate": "odczytów/s",
+        "import": "Importuj listę VW_Flash…", "import_pdx": "Importuj PDX…", "import_name": "Nazwa nowego profilu:", "rate": "odczytów/s",
         "no_dev": "(nie znaleziono - zainstaluj sterownik)", "lang": "English", "selected": "zaznaczono",
         "about": "Logger danych ECU przez OBD. Darmowy, open source.",
     },
@@ -32,7 +32,7 @@ TEXT = {
         "stop": "■  STOP", "live": "Live values", "name": "Parameter", "value": "Value", "unit": "Unit",
         "ready": "Ready. Ignition ON, pick parameters and press START.", "no_sel": "Select at least one parameter.",
         "saved": "Log saved: ", "open_folder": "Open log folder", "profiles_dir": "Profiles folder",
-        "import": "Import VW_Flash list…", "import_name": "New profile name:", "rate": "reads/s",
+        "import": "Import VW_Flash list…", "import_pdx": "Import PDX…", "import_name": "New profile name:", "rate": "reads/s",
         "no_dev": "(none found - install the driver)", "lang": "Polski", "selected": "selected",
         "about": "ECU data logger over OBD. Free and open source.",
     },
@@ -163,6 +163,7 @@ class App(tk.Tk):
         ttk.Button(bottom, text=T["open_folder"], command=lambda: _open(self._csv_dir())).pack(side="left", padx=6)
         ttk.Button(bottom, text=T["profiles_dir"], command=lambda: _open(user_dir() / "profiles")).pack(side="left")
         ttk.Button(bottom, text=T["import"], command=self._import).pack(side="left", padx=6)
+        ttk.Button(bottom, text=T["import_pdx"], command=self._import_pdx).pack(side="left")
         self.v_status = tk.StringVar(value=T["ready"])
         ttk.Label(bottom, textvariable=self.v_status, foreground="#333").pack(side="left", padx=10)
         ttk.Label(bottom, text=f"Pomysł: {AUTHOR}" if self.cfg.get("lang", "pl") == "pl" else f"Idea: {AUTHOR}",
@@ -270,6 +271,30 @@ class App(tk.Tk):
         self.cb_prof.configure(values=[p.name for p in self.profiles])
         self.v_prof.set(name)
         self._load_profile()
+
+    def _import_pdx(self):
+        from .pdx_import import import_pdx
+
+        f = filedialog.askopenfilename(filetypes=[("PDX (ODX)", "*.pdx")])
+        if not f:
+            return
+        name = simpledialog.askstring(APP_NAME, self.T["import_name"], parent=self, initialvalue=os.path.splitext(os.path.basename(f))[0])
+        if not name:
+            return
+        self.config(cursor="watch")
+        self.update()
+        try:
+            fn, n = import_pdx(f, name)
+        except Exception as e:  # noqa: BLE001
+            messagebox.showerror(APP_NAME, str(e))
+            return
+        finally:
+            self.config(cursor="")
+        self.profiles = list_profiles()
+        self.cb_prof.configure(values=[p.name for p in self.profiles])
+        self.v_prof.set(name)
+        self._load_profile()
+        messagebox.showinfo(APP_NAME, f"{n} parametrów → {fn.name}")
 
     # ---------- logowanie ----------
     def _start_stop(self):
